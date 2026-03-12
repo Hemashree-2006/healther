@@ -1,0 +1,151 @@
+body {
+    background: linear-gradient(135deg, #0f172a, #020617);
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: white;
+}
+
+
+/* futuristic grid background */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+
+    background-size: 40px 40px;
+
+    z-index: -1;
+
+}
+
+
+
+/* dashboard cards */
+
+.card {
+
+    background: rgba(255, 255, 255, 0.05);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 16px;
+
+    padding: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+
+    transition: all 0.3s ease;
+
+}
+
+.card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
+
+}
+
+
+
+/* alerts */
+
+.alert {
+
+    background: #7f1d1d;
+
+    border-left: 5px solid #ef4444;
+
+    padding: 10px;
+
+    margin-top: 8px;
+
+    border-radius: 8px;
+
+    animation: pulseAlert 1.5s infinite;
+
+}
+
+@keyframes pulseAlert {
+
+    0% {
+        box-shadow: 0 0 5px #ef4444;
+    }
+
+    50% {
+        box-shadow: 0 0 20px #ef4444;
+    }
+
+    100% {
+        box-shadow: 0 0 5px #ef4444;
+    }
+
+}
+
+
+
+/* doctor status */
+
+.doctor-busy {
+
+    color: #f87171;
+    font-weight: bold;
+
+}
+
+.doctor-idle {
+
+    color: #34d399;
+    font-weight: bold;
+
+}
+
+
+
+/* table */
+
+table {
+
+    border-collapse: collapse;
+
+}
+
+th,
+td {
+
+    padding: 10px;
+
+}
+
+tr:hover {
+
+    background: rgba(255, 255, 255, 0.05);
+
+}
+
+
+
+/* chart container */
+
+canvas {
+
+    background: rgba(255, 255, 255, 0.03);
+
+    border-radius: 10px;
+
+    padding: 10px;
+
+}

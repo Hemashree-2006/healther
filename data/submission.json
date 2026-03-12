@@ -1,0 +1,14 @@
+[
+    {
+        "patient": "P001",
+        "severity": "High",
+        "start": "10:00",
+        "end": "10:30"
+    },
+    {
+        "patient": "P002",
+        "severity": "Medium",
+        "start": "10:10",
+        "end": "10:40"
+    }
+]

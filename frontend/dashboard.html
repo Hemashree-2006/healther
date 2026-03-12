@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>SmartTriage ER Command Center</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #020617);
+            font-family: Arial;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .alert {
+            background: #7f1d1d;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+
+<body class="text-white">
+
+    <div class="p-6">
+
+        <!-- TITLE (UNCHANGED) -->
+
+        <h1 class="text-4xl font-bold text-center mb-8">
+            🚑 SmartTriage Emergency Command Center
+        </h1>
+
+
+        <!-- CSV UPLOAD SECTION -->
+
+        <div class="card mb-8 text-center">
+
+            <h2 class="text-xl font-bold mb-3">
+                Upload Patient Dataset
+            </h2>
+
+            <input type="file" id="csvFile" class="text-white">
+
+            <button onclick="uploadCSV()" class="bg-blue-500 px-4 py-2 rounded ml-2 hover:bg-blue-600">
+                Upload CSV
+            </button>
+
+        </div>
+
+
+        <!-- TOP METRICS -->
+
+        <div class="grid grid-cols-4 gap-6 mb-8">
+
+            <div class="card text-center">
+                <h2 class="text-gray-300">Total Risk</h2>
+                <p id="riskScore" class="text-3xl font-bold text-red-400 animate-pulse">0</p>
+            </div>
+
+            <div class="card text-center">
+                <h2 class="text-gray-300">Forecast Risk</h2>
+                <p id="forecastRisk" class="text-3xl font-bold text-yellow-400">0</p>
+            </div>
+
+            <div class="card text-center">
+                <h2 class="text-gray-300">Patients Waiting</h2>
+                <p id="waitingPatients" class="text-3xl font-bold text-blue-400">0</p>
+            </div>
+
+            <div class="card text-center">
+
+                <h2 class="text-gray-300 mb-2">ER Capacity</h2>
+
+                <div class="w-full bg-gray-700 rounded-full h-4">
+
+                    <div id="capacityBar" class="bg-red-500 h-4 rounded-full" style="width:20%">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- DOCTOR STATUS -->
+
+        <div class="grid grid-cols-3 gap-6 mb-8">
+
+            <div class="card">
+
+                <h2 class="text-xl font-bold mb-3">Doctor_T</h2>
+
+                <p id="docT" class="doctor-idle">Idle</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2 class="text-xl font-bold mb-3">Doctor_C</h2>
+
+                <p id="docC" class="doctor-idle">Idle</p>
+
+            </div>
+
+            <div class="card">
+
+                <h2 class="text-xl font-bold mb-3">Doctor_G</h2>
+
+                <p id="docG" class="doctor-idle">Idle</p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ALERT PANEL -->
+
+        <div class="card mb-8">
+
+            <h2 class="text-xl font-bold mb-3 text-red-400">
+                🚨 Emergency Alerts
+            </h2>
+
+            <div id="alerts">
+
+                No alerts
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LIVE ACTIVITY FEED -->
+
+        <div class="card mb-8">
+
+            <h2 class="text-xl font-bold mb-3">
+                📡 Live ER Activity
+            </h2>
+
+            <div id="activityFeed" class="space-y-2 text-sm">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PATIENT TABLE -->
+
+        <div class="card mb-8">
+
+            <h2 class="text-xl font-bold mb-3">
+                Waiting Patients
+            </h2>
+
+            <table class="w-full text-left">
+
+                <thead class="text-gray-400">
+
+                    <tr>
+                        <th>Patient</th>
+                        <th>Severity</th>
+                        <th>Start</th>
+                        <th>End</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="patientTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+        <!-- SUBMISSION JSON -->
+        <div class="card mb-8">
+            <h2 class="text-xl font-bold mb-3">Submission JSON</h2>
+            <div id="submissionContainer" class="text-sm text-gray-300 overflow-auto max-h-96"></div>
+        </div>
+
+
+
+        <!-- ANALYTICS CHART -->
+
+        <div class="card">
+
+            <h2 class="text-xl font-bold mb-4">
+                Risk Analytics
+            </h2>
+
+            <canvas id="riskChart"></canvas>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
